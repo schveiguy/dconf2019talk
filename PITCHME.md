@@ -64,3 +64,7 @@ Payroll man!
 @[15](Assign the field to...)
 @[15-16](The exact conversion expected)
 @[9-18](The whole function)
+
+---?code=serialize/serialize3.d&lang=d&title=A More complicated case
+
+@[3-31]()
