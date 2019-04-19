@@ -8,8 +8,8 @@ struct Record
 
 Record processRecord(Row r)
 {
-   Record result;
-   result.id = r.getAsInteger("id");
-   result.name = r.getAsString("mane");
-   return result;
+    Record result;
+    result.id = r.getAsInteger("id");
+    result.name = r.getAsString("mane");
+    return result;
 }

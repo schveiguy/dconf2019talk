@@ -44,4 +44,22 @@ Payroll man!
 @[5,12](Parse integer field)
 @[6,13](Parse string field)
 @[14](Return)
-@[](Anyone Spot the bug?)
+@[](Does it work?)
+
+---
+
+# A Generative Approach
+@ul
+- static foreach
+- `__traits`/`std.traits`
+- `static if`
+@endul
+
+---?code=serialize/serialize2.d&lang=d&title=A Generative Approach
+
+@[3-7](Same definition)
+@[9-11](Initialize Record)
+@[12](Import some generative magic)
+@[13](Get all the field member names)
+@[15](Assign the field to...)
+@[16](The exact conversion expected)
