@@ -67,4 +67,9 @@ Payroll man!
 
 ---?code=serialize/serialize3.d&lang=d&title=A More complicated case
 
-@[3-31]()
+@[3-14](Enums and types)
+@[16-20](Enums and Types)
+@[22-31](More complex, more convenient)
+@[33-35](Declare the result)
+@[36-37](Same as before)
+@[26,38-39](Need to parse this as an integer)
