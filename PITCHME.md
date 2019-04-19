@@ -37,5 +37,10 @@ Payroll man!
 
 # D Serialization
 
----?code=serialize/serialize1.d&lang=d
+---?code=serialize/serialize1.d&lang=d&title=A Simple Example
  
+@[3-7]()
+@[9-11](Initialize Record)
+@[5,12](Parse integer field)
+@[6,13](Parse string field)
+@[14](Return)
