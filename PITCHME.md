@@ -53,7 +53,7 @@ Payroll man!
 - static foreach
 - `__traits`/`std.traits`
 - `static if`
-@endul
+@ulend
 
 ---?code=serialize/serialize2.d&lang=d&title=A Generative Approach
 
