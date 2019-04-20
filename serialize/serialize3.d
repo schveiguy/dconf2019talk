@@ -39,8 +39,8 @@ Record processRecord(Row r)
     result.type = cast(RecordType)r.getAsInteger("type");
     // location is stored as 2 fields, location_x, and location_y
     if(type == RecordType.location)
-        location = Point(r.getAsInteger("location_x"), r.getAsInteger("location_y"));
-    result.name = r.getAsString("name"); // typo corrected!
+        location = Point(r.getAsInteger("location_x"),
+                         r.getAsInteger("location_y"));
     // comment is optional, avoid exception for NULL storage
     if(!r.fieldIsNull("comment"))
         result.comment = r.getAsString("comment");
