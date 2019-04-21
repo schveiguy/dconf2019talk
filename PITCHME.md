@@ -77,3 +77,21 @@ Payroll man!
 @[28,44-46](Only store comment if present)
 @[29,48-52](Comma-seperated map parsing)
 @[30,53](avoid keyword collision)
+@[33-53](Can you spot the bug?)
+@[16-20](Now do you see it?)
+
+---
+
+# More generative approach
+
+@ul
+- User Data Attributes (UDAs) instead of comments
+- Compiler can react to them, just like we reacted to the comments.
+@ulend
+
+---?code=serialize/serialize4-1.d&lang=d&title=Replace comments with UDAs
+---?code=serialize/serialize4-2.d&lang=d&title=Replace comments with UDAs
+---?code=serialize/serialize4-3.d&lang=d&title=Replace comments with UDAs
+---?code=serialize/serialize4-4.d&lang=d&title=Replace comments with UDAs
+---?code=serialize/serialize4-5.d&lang=d&title=Replace comments with UDAs
+---?code=serialize/serialize4-final.d&lang=d&title=Replace comments with UDAs

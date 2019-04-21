@@ -143,13 +143,13 @@ struct Record
    @dbType!int
    RecordType type;
 
-   @(onlyIf!(R => r.type == RecordType.location))
+   @(dbOnlyIf!(R => r.type == RecordType.location))
    Point location;
 
-   @optional
+   @dbOptional
    string comment;
 
-   @processWith!(parseCommaList)
+   @dbProcessWith!(parseCommaList)
    Permission permissions;
 
    @dbName("class")
