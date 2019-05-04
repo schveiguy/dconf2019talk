@@ -1,0 +1,12 @@
+{
+	"name": "jiotest",
+	"authors": [
+		"Steven Schveighoffer"
+	],
+        "dependencies": {
+            "jsoniopipe": "~master"
+        },
+	"description": "A minimal D application.",
+	"copyright": "Copyright © 2019, Steven Schveighoffer",
+	"license": "boost"
+}

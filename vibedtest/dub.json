@@ -1,0 +1,12 @@
+{
+	"name": "vibedtest",
+	"authors": [
+		"Steven Schveighoffer"
+	],
+	"dependencies": {
+		"vibe-d": "~>0.8.2"
+	},
+	"description": "A simple vibe.d server application.",
+	"copyright": "Copyright © 2019, Steven Schveighoffer",
+	"license": "proprietary"
+}

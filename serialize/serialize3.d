@@ -24,7 +24,7 @@ struct Record
     int id;
     string name;
     RecordType type; // stored as integer
-    Point location; // stored as location_x, location_y, only present if type is location
+    Point location; // location_x, location_y, only present if type is location
     string comment; // optional
     Permission permissions; // stored as comma-separated string list
     int _class; // really called "class" in the DB
@@ -42,7 +42,7 @@ Record processRecord(Row r)
         location = Point(r.getAsInteger("location_x"),
                          r.getAsInteger("location_y"));
     // comment is optional, avoid exception for NULL storage
-    if(!r.fieldIsNull("comment"))
+    if(r.hasField("comment") && !r.fieldIsNull("comment"))
         result.comment = r.getAsString("comment");
 
     // permissions is stored as a comma-separated string list.

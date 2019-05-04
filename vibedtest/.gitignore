@@ -1,0 +1,14 @@
+.dub
+docs.json
+__dummy.html
+docs/
+vibedtest.so
+vibedtest.dylib
+vibedtest.dll
+vibedtest.a
+vibedtest.lib
+vibedtest-test-*
+*.exe
+*.o
+*.obj
+*.lst
