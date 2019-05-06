@@ -1,6 +1,7 @@
 import vibe.vibe;
+import vibe.web.auth;
 
-@path("/foobar")
+@path("/wh")
 class WebHandler
 {
     string[string] items;
@@ -11,15 +12,21 @@ class WebHandler
         res.render!("index.dt", items);
     }
 
-    void postItem(HTTPServerRequest req, string name, string value, HTTPServerResponse res)
+    void postItem(HTTPServerRequest req, string name, string value,
+                  HTTPServerResponse res)
     {
         items[name] = value;
-        res.redirect("/foobar/index");
+        res.redirect("/wh/index");
     }
 
-    void getItem(string name, HTTPServerResponse res)
+    @path("item/:name")
+    void getItem(string _name, HTTPServerResponse res)
     {
-        res.writeBody("<html><body>Item named " ~ name ~ " is " ~ items[name] ~ "<br><a href='/foobar/index'>Home</a></body></html>", "text/html");
+        if(auto v = _name in items)
+            res.writeBody("<html><body>Item named " ~ _name ~ " is "
+                          ~ *v ~ "<br><a href='/wh/index'>Home</a></body></html>",
+                          "text/html");
+        else
+            res.redirect("/wh/index");
     }
-
 }

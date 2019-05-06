@@ -1,6 +1,10 @@
 # @color[red](D) is for (De)serialization
 ### Steven Schveighoffer
 
+Note:
+Great to be back at dconf AND to London. Honeymoon was almost 17 years ago.
+Enough chit-chat, it's time to talk about what everyone is eagerly waiting for... 
+
 ---
 
 # Payroll!!!
@@ -27,6 +31,11 @@
 @img[clean-img fragment](assets/img/basic-flowchart.jpg)
 @snapend
 
+Note:
+- He was good at math
+- He was a master at processes
+- And he was dashingly handsome (switch slide!)
+
 ---
 
 ### Payroll man!
@@ -40,6 +49,9 @@
 @snap[east span-35]
 @img[clean-img](assets/img/basic-flowchart.jpg)
 @snapend
+
+Note:
+That's right friends, I am payroll man. I was chosen to run payroll in the HR director's absence. Now that the company had it's victim... I mean volunteer, let's see what steps are involved in running payroll.
 
 ---
 # Steps for Payroll
@@ -56,9 +68,16 @@
 - Record sales commissions
 @ulend
 
+Note:
+"Intuitively by department" because who orders things by name amiright?
+
 ---
 
 @img[clean-img span-80](assets/img/payroll_worksheet.png)
+
+Note:
+
+The names have been covered to protect the innocent. Note all the hand written notes in here.
 
 ---
 
@@ -194,6 +213,13 @@
 - No more clunky transfer, one button push
 - All totals calculated instantly.
 @ulend
+
+---
+
+## Time to run payroll now?
+
+@box[bg-green fragment text-20](4 *hours*)
+
 ---
 
 # D Serialization
@@ -528,7 +554,7 @@ public interface Externalizable extends java.io.Serializable {
 
 ---
 
-Demo of tokenizer
+Usage for tokenizer
 
 @code[d](jiotest/source/app.d)
 
@@ -542,3 +568,160 @@ Demo of tokenizer
 ---
 
 ## Deserialization
+
+@ul
+- Use template overloading to select how to deserialize
+- **Primitive types**: easy, just use `to`
+- **Arrays**: loop and recurse
+- **Objects**: loop and recurse, using D introspection techniques!
+@ulend
+
+---
+@code[d code-max zoom-07 code-reveal-fast](jiotest/source/serialize.d)
+
+@[12-19,zoom-12](Some UDA definitions for specialized behavior)
+@[280-283,zoom-12](Handle `null` using `std.typecons.Nullable`)
+@[284-292,zoom-12](If it's a null, nullify, otherwise, read as normal)
+@[79-82,zoom-12](Handle arrays)
+@[83-87,zoom-12](Set things up)
+@[90-96,zoom-12](Empty array special case)
+@[98-110,zoom-12](Parse array elements)
+@[112-113,zoom-12](transfer to the parameter)
+@[184-191,zoom-12](Handle "Roll-your-own")
+@[193-199,zoom-12](Function to handle standard structs)
+@[200-208,zoom-12](Check for structs that are parsed into one member)
+@[209-212,zoom-12](Otherwise, get the list of members we will serialize)
+@[176-184,zoom-12](Filter out ignored members)
+@[213-219,zoom-12](Assume optionals are visited already)
+@[221-230,zoom-12](Special case no members)
+@[231-242,zoom-12](Standard parsing fare)
+@[243-258,zoom-12](The generative part)
+@[263-265,zoom-12](Verify all non optional members were found)
+---
+
+# Vibe.d
+
+---
+
+## Exposing a D API on the web
+
+@ul
+- Use all available information
+- Where custom behavior is needed, use UDAs
+- Map names intuitively
+@ulend
+
+---
+
+Encapsulate the API in a class
+
+@code[d code-max zoom-08](vibedtest/source/webhandler.d)
+
+@[4-5](Declare the class to handle route '/wh')
+@[7](Data storage for the example)
+@[9-13](Simple get route)
+@[15-20](Store an item)
+@[22-31](Retrieve an item)
+
+---
+Add authentication
+
+@code[d code-max zoom-08](vibedtest/source/webhandler2.d)
+
+@[4-12](The authorization state)
+@[14-16](Now, our class requires authorization)
+@[47-55](And the class defines how to get authentication)
+@[20-21](Listing the items doesn't require any auth)
+@[27-29](But setting an item does)
+
+---
+
+# Demo of vibe.d
+
+---
+
+# D Powering Devices
+
+---
+
+### What if D could run on drones?
+
+@ul
+- Dconf 2014 - Michael V. Franklin "Tiny Ubiquitous Machines Powered by D"
+- Used spec sheet text directly to create register maps
+- Well, almost directly
+@ulend
+
+Note:
+I have experience in microcontroller programming, working with small 8-bit controllers that had 8k of code space, and 256 BYTES of ram. I've read these spec sheets before, and had to follow every minute detail, so I understand the power of being able to build code directly from the spec sheet.
+
+---
+
+### Use templates to generate perfect boiler plate register maps
+
+*library: https://github.com/JinShil/memory_mapped_io*
+
+@img[clean-img span-60](assets/img/franklin.png)
+
+---
+
+### Use templates to generate perfect boiler plate register maps
+
+@ul
+- Enforces all reads and writes are done with as few instructions as possible, and with the correct access type.
+- Generated access was 6.5x faster than the chip supplier's C library call
+- Once you map the spec to code, ALL the boilerplate is solved for every register
+- 1700 page spec
+@ulend
+
+---
+
+### Chip spec can be used as code?
+
+@ul
+- Imagine if you can simply import the spec, and process it.
+- The spec becomes the code, transpiled by the compiler at compile time to the most efficient register mapping possible
+- No more discrepencies between code libraries and spec!
+@ulend
+
+Note:
+
+This is an incredible and surprising use case for D, given that most of the focus of D is on intel PCs. The potential here to reduce register programming to simply having the compiler reading the spec, and "doing what you would do" is an awsome use of D's generative power.
+
+---
+
+# Fixing the drawbacks
+
+---
+
+## Compile time is important
+
+@ul
+- template and generative programming are compile-time killers.
+- vibe.d default installation takes 4.5 seconds to compile on my 2014 Mac.
+- CTFE and templates are suspects in compile time bloaters.
+@ulend
+
+Note:
+
+Gener
+
+---
+
+## Avoid the boilerplate
+
+@ul
+- Any time you can avoid boilerplate, you should.
+- Have the compiler write your boilerplate, it's better at it.
+- Generative programming is the crown jewel of D!
+@ulend
+
+Note:
+
+- People are bad at boilerplate. It's boring. It's error prone. It's easy to get wrong.
+- Compilers are much better at it, especially because they know everything about your program.
+- Any barriers that are in place to prevent using the D compiler to generate code should be torn down. I mean syntax ease, compile times, readability, error messages. This is why I keep using D, and enjoying it! We should make this experience the best that can be had.
+
+---
+
+# You have a D compiler, use it!

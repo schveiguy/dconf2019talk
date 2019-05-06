@@ -3,9 +3,10 @@ html
     ul
       - foreach(k, v; items)
         li
-          a(href='/foobar/item?name=#{k}') #{k}
+          a(href='item/#{k}') #{k}
           | = "#{v}"
-    form(action='/foobar/item',method="POST")
+    form(action='item',method="POST")
+      input(type='hidden',name='username',value='steves')
       input(name='name',type='text',placeholder='name')
       input(name='value',type='text',placeholder='value')
       button(type='submit') Add Item
