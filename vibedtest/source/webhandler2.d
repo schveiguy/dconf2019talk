@@ -5,13 +5,11 @@ struct AuthInfo
 {
     string username;
 @safe:
-    bool isEditor()
-    {
+    bool isEditor() {
         return username == "root";
     }
 
-    bool isViewer(string _name)
-    {
+    bool isViewer(string _name) {
         return _name.length > 0 && _name[0] == 'a';
     }
 }

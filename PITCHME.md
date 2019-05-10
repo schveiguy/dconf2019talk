@@ -64,12 +64,11 @@ That's right friends, I am payroll man. I was chosen to run payroll in the HR di
 - Print one at the start of every payroll
 - Sorted intuitively by department
 - Record hours
-- Record changes
-- Record sales commissions
+- Record changes to status
 @ulend
 
 Note:
-"Intuitively by department" because who orders things by name amiright?
+"Intuitively by department" because who orders things by name? Linear search all the way!
 
 ---
 
@@ -105,17 +104,6 @@ The names have been covered to protect the innocent. Note all the hand written n
 - Office employees use RFID punchcards
 - But must also manually write them down (because the system isn't perfect)
 - Shore up punch card log with written data
-@ulend
-
----
-
-### 4. Prevailing Wage
-
-@ul
-- Certain jobs are paid at a "prevailing wage"
-- Wage sheet obtained from the state
-- Different rates for different jobs
-- All info goes onto payroll timesheet.
 @ulend
 
 ---
@@ -373,15 +361,6 @@ Replace comments with UDAs
 
 ---
 
-# The Generative Function
-
-@ul
-- React to each member's UDAs
-- Use all available knowledge -- member name, etc.
-@ulend
-
----
-
 Generative serialization
 
 @code[d zoom-07](serialize/serialize5.d)
@@ -405,8 +384,7 @@ Generative serialization
 - 41 lines (Generative) vs. 21 (Manual)
 - Generative version DRYer than Manual
 - Generative version does not need updating when struct updates
-- Generative tends to compile if correct
-- Manual function bugs tend to be more subtle
+- Generative tends to compile if correct, manual bugs are more subtle.
 @ulend
 
 ---
@@ -450,47 +428,6 @@ public interface Serializable {}
 
 ---
 
-```Java
-public interface Externalizable extends java.io.Serializable {
-    void writeExternal(ObjectOutput out) throws IOException;
-    void readExternal(ObjectInput in) throws IOException,
-                                      ClassNotFoundException;
-}
-```
-
-@ul
-- Roll-your-own!
-- Infinitely customizable!
-- You get to write all the boilerplate!
-@ulend
-
----
-
-### Other Java solutions
-
-@ul
-- JAXB - use annotations to instruct the serialization to XML
-- JSON-P - manually transform your class into JSON using calls
-- Other external libraries (e.g. protocol buffers)
-@ulend
-
----
-
-## Dynamic Languages
-
----
-
-### Everything is a Variant!
-
-@ul
-- Reflection is mandatory, objects are dynamic at runtime
-- Because types don't matter, everything is serializable
-- Class type selection (for member functions) is the only tricky part
-@ulend
-
-
----
-
 ## C/C++
 
 @ul
@@ -526,8 +463,8 @@ public interface Externalizable extends java.io.Serializable {
 @snap[east span-40 text-07]
 @ul
 - Abstracts what the archiver does
-- You define how to serialize all the members
 - Focused more on supporting multiple formats than eliminating boilerplate
+- You still define how to serialize all the members
 @ulend
 @snapend
 
@@ -542,15 +479,6 @@ public interface Externalizable extends java.io.Serializable {
 ---
 
 # IOPipe and JSON Serialization
-
----
-
-## JSON Tokenizer
-@ul
-- Processor that provides JSON items out of an iopipe stream
-- Direct access to data from the stream
-- No intermediate objects
-@ulend
 
 ---
 
@@ -580,13 +508,6 @@ Usage for tokenizer
 @code[d code-max zoom-07 code-reveal-fast](jiotest/source/serialize.d)
 
 @[12-19,zoom-12](Some UDA definitions for specialized behavior)
-@[280-283,zoom-12](Handle `null` using `std.typecons.Nullable`)
-@[284-292,zoom-12](If it's a null, nullify, otherwise, read as normal)
-@[79-82,zoom-12](Handle arrays)
-@[83-87,zoom-12](Set things up)
-@[90-96,zoom-12](Empty array special case)
-@[98-110,zoom-12](Parse array elements)
-@[112-113,zoom-12](transfer to the parameter)
 @[184-191,zoom-12](Handle "Roll-your-own")
 @[193-199,zoom-12](Function to handle standard structs)
 @[200-208,zoom-12](Check for structs that are parsed into one member)
@@ -607,8 +528,8 @@ Usage for tokenizer
 
 @ul
 - Use all available information
-- Where custom behavior is needed, use UDAs
 - Map names intuitively
+- Where custom behavior is needed, use UDAs
 @ulend
 
 ---
@@ -628,11 +549,12 @@ Add authentication
 
 @code[d code-max zoom-08](vibedtest/source/webhandler2.d)
 
-@[4-12](The authorization state)
-@[14-16](Now, our class requires authorization)
-@[47-55](And the class defines how to get authentication)
-@[20-21](Listing the items doesn't require any auth)
-@[27-29](But setting an item does)
+@[4-15](The authorization state)
+@[17-20](Now, our class requires authorization)
+@[50-58](And the class defines how to get authentication)
+@[23-24](Listing the items doesn't require any auth)
+@[30-32](But setting an item does)
+@[38-40](`_name` is passed to `authinfo.isViewer`)
 
 ---
 
@@ -653,7 +575,7 @@ Add authentication
 @ulend
 
 Note:
-I have experience in microcontroller programming, working with small 8-bit controllers that had 8k of code space, and 256 BYTES of ram. I've read these spec sheets before, and had to follow every minute detail, so I understand the power of being able to build code directly from the spec sheet.
+(After all bullets) I have experience in microcontroller programming, working with small 8-bit controllers that had 8k of code space, and 256 BYTES of ram. I've read these spec sheets before, and had to follow every minute detail, so I understand the power of being able to build code directly from the spec sheet.
 
 ---
 
@@ -701,10 +623,6 @@ This is an incredible and surprising use case for D, given that most of the focu
 - vibe.d default installation takes 4.5 seconds to compile on my 2014 Mac.
 - CTFE and templates are suspects in compile time bloaters.
 @ulend
-
-Note:
-
-Gener
 
 ---
 
