@@ -34,7 +34,7 @@ Enough chit-chat, it's time to talk about what everyone is eagerly waiting for..
 Note:
 - He was good at math
 - He was a master at processes
-- And he was dashingly handsome (switch slide!)
+- And he was quite the looker (switch slide!)
 
 ---
 
@@ -90,6 +90,10 @@ The names have been covered to protect the innocent. Note all the hand written n
 - Total hours for week (regular and overtime)
 - Overnights
 @ulend
+
+Note:
+
+Why am I showing you all this? Because most of these are redundant information, all I really need is the start and stop time for each task. Each extra piece is another place for someone to screw up.
 ---
 
 @img[clean-img span-80](assets/img/timesheet-1.jpg)
@@ -102,7 +106,7 @@ The names have been covered to protect the innocent. Note all the hand written n
 
 @ul
 - Office employees use RFID punchcards
-- But must also manually write them down (because the system isn't perfect)
+- But must also manually write them down
 - Shore up punch card log with written data
 @ulend
 
@@ -162,12 +166,11 @@ The names have been covered to protect the innocent. Note all the hand written n
 ---
 
 # The Moral
-@ul
 
-- "You have a computer, why not use it?"
-- Use computers for everything they are good at
-
-@ulend
+@css[fragment]("You have a computer, why not use it?")
+<div>
+@css[fragment](Use computers for everything they are good at)
+</div>
 
 ---
 
@@ -202,6 +205,9 @@ The names have been covered to protect the innocent. Note all the hand written n
 - All totals calculated instantly.
 @ulend
 
+Note:
+Robert is going to hate me for this
+
 ---
 
 ## Time to run payroll now?
@@ -213,6 +219,10 @@ The names have been covered to protect the innocent. Note all the hand written n
 # D Serialization
 
 @css[fragment](You have a computer, why not use it?)
+
+Note:
+
+I feel that D is the same kind of revolution over normal programming languages as computers are over paper.
 
 ---
 
@@ -241,6 +251,10 @@ A Simple Example
 - `__traits`/`std.traits`
 - `static if`
 @ulend
+
+Note:
+
+Here are the 3 major weapons that D has for generating code
 
 ---
 
@@ -323,12 +337,14 @@ A More complicated case
 Replace comments with UDAs
 @code[d](serialize/serialize4-1.d)
 
+@[5]()
 ---
 
 Replace comments with UDAs
 @code[d code-reveal-fast](serialize/serialize4-2.d)
 
 @[6-7](You can pass types to UDAs)
+@[9]()
 
 ---
 
@@ -336,6 +352,7 @@ Replace comments with UDAs
 @code[d code-reveal-fast](serialize/serialize4-3.d)
 
 @[9-10](And lambdas)
+@[12]()
 
 ---
 
@@ -343,6 +360,7 @@ Replace comments with UDAs
 @code[d code-reveal-fast](serialize/serialize4-4.d)
 
 @[12-13](Simple tag)
+@[15]()
 
 ---
 
@@ -350,6 +368,7 @@ Replace comments with UDAs
 @code[d code-reveal-fast](serialize/serialize4-5.d)
 
 @[15-16](Pass a normal function)
+@[18]()
 
 ---
 
@@ -562,6 +581,40 @@ Add authentication
 
 ---
 
+# Fixing the drawbacks
+
+---
+
+## Compile time is important
+
+@ul
+- template and generative programming are compile-time killers.
+- vibe.d default installation takes 4.5 seconds to compile on my 2014 Mac.
+- CTFE and templates are suspects in compile time bloaters.
+@ulend
+
+---
+
+## Avoid the boilerplate
+
+@ul
+- Any time you can avoid boilerplate, you should.
+- Have the compiler write your boilerplate, it's better at it.
+- Generative programming is the crown jewel of D!
+@ulend
+
+Note:
+
+- People are bad at boilerplate. It's boring. It's error prone. It's easy to get wrong.
+- Compilers are much better at it, especially because they know everything about your program.
+- Any barriers that are in place to prevent using the D compiler to generate code should be torn down. I mean syntax ease, compile times, readability, error messages. This is why I keep using D, and enjoying it! We should make this experience the best that can be had.
+
+---
+
+# You have a D compiler, use it!
+
+---
+
 # D Powering Devices
 
 ---
@@ -610,36 +663,3 @@ Note:
 
 This is an incredible and surprising use case for D, given that most of the focus of D is on intel PCs. The potential here to reduce register programming to simply having the compiler reading the spec, and "doing what you would do" is an awsome use of D's generative power.
 
----
-
-# Fixing the drawbacks
-
----
-
-## Compile time is important
-
-@ul
-- template and generative programming are compile-time killers.
-- vibe.d default installation takes 4.5 seconds to compile on my 2014 Mac.
-- CTFE and templates are suspects in compile time bloaters.
-@ulend
-
----
-
-## Avoid the boilerplate
-
-@ul
-- Any time you can avoid boilerplate, you should.
-- Have the compiler write your boilerplate, it's better at it.
-- Generative programming is the crown jewel of D!
-@ulend
-
-Note:
-
-- People are bad at boilerplate. It's boring. It's error prone. It's easy to get wrong.
-- Compilers are much better at it, especially because they know everything about your program.
-- Any barriers that are in place to prevent using the D compiler to generate code should be torn down. I mean syntax ease, compile times, readability, error messages. This is why I keep using D, and enjoying it! We should make this experience the best that can be had.
-
----
-
-# You have a D compiler, use it!
